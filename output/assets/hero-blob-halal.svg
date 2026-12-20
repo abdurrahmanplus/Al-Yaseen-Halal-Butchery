@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="246" viewBox="0 0 780 246" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="b-base" x1="0.06" y1="0.02" x2="0.94" y2="0.98"><stop offset="0" stop-color="#7eac6c"/><stop offset="0.34" stop-color="#5a8c56"/><stop offset="0.68" stop-color="#3f6e49"/><stop offset="1" stop-color="#2f583e"/></linearGradient>
+    <linearGradient id="b-sheen" x1="0.1" y1="0" x2="0.58" y2="0.92"><stop offset="0" stop-color="#d3e6b0" stop-opacity="0.4"/><stop offset="0.55" stop-color="#d3e6b0" stop-opacity="0.11"/><stop offset="1" stop-color="#d3e6b0" stop-opacity="0"/></linearGradient>
+    <clipPath id="b-clip"><path d="M91.5,58C106.9,50.2 118.7,34.6 136.1,27.7C155.8,19.8 181.7,17.3 205,16.6C228.9,15.8 254.2,23.9 278,23.7C300.7,23.4 322,14.8 344.8,15.6C369.2,16.4 395.3,29.6 419.8,29.7C443.2,29.9 466.7,17.3 488.7,17.6C509.1,17.9 529.3,24 547.5,29.7C564.2,35 579.9,41.9 594.1,49.9C607.4,57.5 620.6,66 630.6,76.2C639.9,85.8 647.9,97.5 652.8,108.6C657.2,118.4 653.8,131.5 659.9,138.9C666.6,146.8 681.8,148.5 693.4,153C705.7,157.9 720.7,160.7 731.9,167.2C742.1,173.1 757.7,181.8 758.2,189.4C758.7,196.6 747.3,206.4 738,211.7C726,218.5 707,219.2 689.3,221.8C668.4,224.9 643.5,225.5 620.4,227.9C596.9,230.2 573.3,236.2 549.5,235.9C525.3,235.6 501.2,225.9 476.5,225.8C451.2,225.7 425.6,235.5 399.5,235.9C372.9,236.4 345.5,228.2 318.5,227.9C291.5,227.5 263.7,234.7 237.4,233.9C212.4,233.1 187.4,229.5 164.5,223.8C143,218.5 121.2,211.4 103.7,201.6C88,192.7 74.8,181.3 63.1,169.2C52,157.6 40.8,143.7 34.8,130.8C29.7,120.1 24.5,108 26.7,98.5C28.8,89.2 37.8,80.6 46.9,74.2C58.2,66.3 77.1,65.4 91.5,58Z"/></clipPath>
+    <filter id="b-stria" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.028" numOctaves="3" seed="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.851  0 0 0 0 0.9216  0 0 0 0 0.7059  0 0 0 1.5 -0.62"/></filter>
+    <filter id="b-mottleD" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.013 0.031" numOctaves="4" seed="8" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.0706  0 0 0 0 0.149  0 0 0 0 0.102  0 0 0 1.9 -0.7"/></filter>
+    <filter id="b-mottleL" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.046" numOctaves="3" seed="15" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.6392  0 0 0 0 0.8  0 0 0 0 0.502  0 0 0 1.8 -0.68"/></filter>
+    <filter id="b-speck" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.72 0.9" numOctaves="2" seed="5" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.9176  0 0 0 0 0.9569  0 0 0 0 0.7843  0 0 0 2.5 -1.04"/></filter>
+    <filter id="b-pore" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.86 0.7" numOctaves="2" seed="19" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.0431  0 0 0 0 0.102  0 0 0 0 0.0667  0 0 0 2.5 -1.04"/></filter>
+    <filter id="b-soft" filterUnits="userSpaceOnUse" x="-30" y="-30" width="840" height="306" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4.8"/></filter>
+  </defs>
+  <g filter="url(#b-soft)" opacity="0.7">
+    <g clip-path="url(#b-clip)">
+      <rect width="780" height="246" fill="url(#b-base)"/>
+      <rect width="780" height="246" fill="url(#b-sheen)"/>
+      <g transform="rotate(-7 390 123)"><rect x="-70" y="-70" width="920" height="386" filter="url(#b-stria)" opacity="0.36"/></g>
+      <rect width="780" height="246" filter="url(#b-mottleD)" opacity="0.6"/>
+      <rect width="780" height="246" filter="url(#b-mottleL)" opacity="0.52"/>
+      <rect width="780" height="246" filter="url(#b-speck)" opacity="0.62"/>
+      <rect width="780" height="246" filter="url(#b-pore)" opacity="0.55"/>
+    </g>
+  </g>
+</svg>

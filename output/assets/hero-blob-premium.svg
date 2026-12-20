@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="130" viewBox="0 0 660 130" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="b-base" x1="0.06" y1="0.02" x2="0.94" y2="0.98"><stop offset="0" stop-color="#9ec0b1"/><stop offset="0.36" stop-color="#779c8f"/><stop offset="0.7" stop-color="#567b72"/><stop offset="1" stop-color="#42625b"/></linearGradient>
+    <linearGradient id="b-sheen" x1="0.12" y1="0" x2="0.56" y2="0.9"><stop offset="0" stop-color="#ddeae2" stop-opacity="0.38"/><stop offset="0.55" stop-color="#ddeae2" stop-opacity="0.11"/><stop offset="1" stop-color="#ddeae2" stop-opacity="0"/></linearGradient>
+    <clipPath id="b-clip"><path d="M19.4,28.5C27.3,23.7 44.1,20.7 58.9,18.3C77.2,15.4 100.5,14.2 121.3,14.2C142.1,14.2 162.4,18.6 183.7,18.3C205.7,18 227.9,12.9 251.2,12.2C276.3,11.4 303.7,15 329.2,14.2C353.9,13.5 376.9,8.4 402,8.1C428.8,7.8 458,10.6 485.2,13.2C511.7,15.8 539.4,18.3 563.2,23.4C583.9,27.8 605.6,32.1 620.4,40.7C632,47.4 644.4,57 647.4,66.1C649.7,73.2 647.7,82.3 643.2,88.5C637.7,96.2 624.3,101.2 612.1,105.8C596.9,111.4 576.8,115.3 558,116.9C538,118.7 516.4,113.9 495.6,114.9C474.8,115.9 454.4,122.6 433.2,123C411.2,123.5 389,118.1 365.6,116.9C340.6,115.7 312.3,117.6 287.6,115.9C265.1,114.4 243.7,111.4 223.2,107.8C204,104.5 185.8,100.5 168.1,95.6C151.1,90.9 135,84.7 119.2,79.3C104.2,74.2 89.6,68 75.5,64.1C62.7,60.4 49.1,59 38.1,55.9C29.1,53.4 18.3,52 14.2,47.8C11.5,45 10.3,40.7 11,37.6C11.8,34.3 15,31.1 19.4,28.5Z"/></clipPath>
+    <filter id="b-stria" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.024" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.8471  0 0 0 0 0.9098  0 0 0 0 0.8824  0 0 0 1.5 -0.62"/></filter>
+    <filter id="b-mottleD" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.034" numOctaves="4" seed="21" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.0627  0 0 0 0 0.1333  0 0 0 0 0.1176  0 0 0 1.9 -0.7"/></filter>
+    <filter id="b-mottleL" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.024 0.05" numOctaves="3" seed="9" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.651  0 0 0 0 0.7765  0 0 0 0 0.7216  0 0 0 1.8 -0.68"/></filter>
+    <filter id="b-speck" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.78 0.94" numOctaves="2" seed="27" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.9294  0 0 0 0 0.9608  0 0 0 0 0.9373  0 0 0 2.5 -1.04"/></filter>
+    <filter id="b-pore" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.74" numOctaves="2" seed="33" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.0392  0 0 0 0 0.0941  0 0 0 0 0.0824  0 0 0 2.5 -1.04"/></filter>
+    <filter id="b-soft" filterUnits="userSpaceOnUse" x="-30" y="-30" width="720" height="190" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.8"/></filter>
+  </defs>
+  <g filter="url(#b-soft)" opacity="0.72">
+    <g clip-path="url(#b-clip)">
+      <rect width="660" height="130" fill="url(#b-base)"/>
+      <rect width="660" height="130" fill="url(#b-sheen)"/>
+      <g transform="rotate(-4 330 65)"><rect x="-70" y="-70" width="800" height="270" filter="url(#b-stria)" opacity="0.34"/></g>
+      <rect width="660" height="130" filter="url(#b-mottleD)" opacity="0.58"/>
+      <rect width="660" height="130" filter="url(#b-mottleL)" opacity="0.5"/>
+      <rect width="660" height="130" filter="url(#b-speck)" opacity="0.6"/>
+      <rect width="660" height="130" filter="url(#b-pore)" opacity="0.52"/>
+    </g>
+  </g>
+</svg>
