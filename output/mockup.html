@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="assets/location.css" />
-  <title>Al Yaseen Butchery — 138 Haldon St, Lakemba</title>
+  <title>Al Yaseen Halal Butchery — 138 Haldon St, Lakemba | Interactive Prototype</title>
 
   <!-- Fonts: Bold editorial display + clean UI sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,22 +21,22 @@
             sans: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            base: '#efe9d8',
-            surface: '#f7f4e9',
+            base: '#ECEDEF',
+            surface: '#F7F8F9',
             brand: {
-              50: '#f1f5e4',
-              100: '#e4ecd0',
-              500: '#5f9238',
-              600: '#4e7c33',
-              700: '#2f5a3a',
-              800: '#1d4330',
-              900: '#17382a',
-              950: '#0b1711',
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              500: '#22C55E',
+              600: '#16A34A',
+              700: '#15803D',
+              800: '#166534',
+              900: '#14532D',
+              950: '#052E16',
             },
             accent: {
-              orange: '#c64a25',
-              amber: '#e96535',
-              red: '#b3261e',
+              orange: '#EA580C',
+              amber: '#F97316',
+              red: '#DC2626',
             }
           }
         }
@@ -51,16 +50,35 @@
   <style>
     :root {
       --scroll-y: 0;
+      --hero-progress: 0;
     }
 
     body {
-      background-color: #f3f4f0;
-      color: #18271f;
+      background-color: #ECEDEF;
+      color: #111827;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
     }
 
     [x-cloak] { display: none !important; }
+
+    /* Scroll-driven parallax depth layers */
+    .parallax-slow {
+      transform: translate3d(0, calc(var(--scroll-y) * -0.06px), 0);
+      will-change: transform;
+    }
+    .parallax-medium {
+      transform: translate3d(0, calc(var(--scroll-y) * -0.14px), 0);
+      will-change: transform;
+    }
+    .parallax-fast {
+      transform: translate3d(0, calc(var(--scroll-y) * -0.22px), 0);
+      will-change: transform;
+    }
+    .parallax-reverse {
+      transform: translate3d(0, calc(var(--scroll-y) * 0.08px), 0);
+      will-change: transform;
+    }
 
     /* Scroll-triggered reveal */
     .reveal-item {
@@ -73,669 +91,31 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Editorial hero typography */
-    .hero-stage {
-      position: relative;
-      isolation: isolate;
-      min-height: clamp(380px, calc(100svh - 285px), 560px);
-      overflow: hidden;
-    }
-    .hero-word {
-      position: absolute;
-      z-index: 1;
-      margin: 0;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 900;
-      letter-spacing: -0.085em;
-      line-height: 0.78;
-      white-space: nowrap;
-      text-transform: uppercase;
-      text-shadow: 0 3px 0 rgba(15, 35, 25, 0.16), 0 10px 20px rgba(15, 35, 25, 0.18);
-      pointer-events: none;
-      user-select: none;
-    }
-    .hero-word--halal {
-      top: 14%;
-      left: -0.045em;
-      color: #173c2d;
-      font-size: clamp(6rem, 15.5vw, 13rem);
-    }
-    .hero-word--premium {
-      top: 0;
-      right: -0.035em;
-      color: #17231d;
-      font-size: clamp(4rem, 10vw, 8.5rem);
-    }
-    .hero-word--meat {
-      right: -0.035em;
-      bottom: 16%;
-      color: #e85b22;
-      font-size: clamp(6rem, 16.5vw, 14rem);
-    }
-    .hero-copy {
-      position: absolute;
-      z-index: 4;
-      bottom: 1.25rem;
-      left: 0;
-      max-width: 21rem;
-    }
-    .hero-copy p { text-wrap: pretty; }
-    .hero-copy p:not(:first-child) { color: #374151; }
-    .hero-cta { background-color: #C2410C; }
-    .hero-cta:hover { background-color: #9A3412; }
-
-    .hero-parallax-far { translate: 0 calc(var(--scroll-y) * -0.025px); }
-    .hero-parallax-mid { translate: 0 calc(var(--scroll-y) * -0.075px); }
-    .hero-parallax-near { translate: 0 calc(var(--scroll-y) * -0.14px); }
-
-    @media (min-width: 640px) and (max-width: 1023px) {
-      .hero-stage { min-height: 500px; }
-      .hero-copy { max-width: 19rem; }
-    }
-
-    @media (max-width: 639px) {
-      .hero-stage { min-height: 490px; }
-      .hero-word--halal {
-        top: 24%;
-        left: -0.055em;
-        font-size: clamp(4.5rem, 21vw, 7.8rem);
-      }
-      .hero-word--premium {
-        top: 2%;
-        right: -0.04em;
-        font-size: clamp(3rem, 11.5vw, 5.3rem);
-      }
-      .hero-word--meat {
-        right: -0.035em;
-        bottom: 28%;
-        font-size: clamp(5.1rem, 22vw, 8rem);
-      }
-      .site-header .brand-address { display: none; }
-      .site-header .brand-logo { width: 2.5rem; height: 2.5rem; }
-      .site-header .brand-link { min-width: 0; }
-      .hero-copy {
-        bottom: 0.5rem;
-        left: 0;
-        right: 0;
-        max-width: 27rem;
-      }
+    /* Agency-level subtle grain & grid texture */
+    .butcher-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(20, 83, 45, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 83, 45, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
 
     /* Custom scrollbar for horizontal category pills */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .site-header {
-      background: #123424;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.055' filter='url(%23n)'/%3E%3C/svg%3E");
-      border-color: #31513e;
-      box-shadow: 0 2px 8px rgba(12, 35, 22, .15);
-    }
-    .site-header .brand-name, .site-header .header-nav a { color: #f5f6ef; }
-    .site-header .brand-address { color: #c0d2c3; }
-    .header-nav { align-items: center; gap: 1.5rem; }
-    .desktop-nav { display: flex; }
-    .mobile-nav { display: none; }
-    .header-nav a, .catalog-title, .product-name, .product-action, .product-price {
-      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .header-nav a { font-size: 1.05rem; letter-spacing: .045em; }
-    .site-header .header-nav a:hover { color: #b7e0b1; }
-    .header-icon {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 2.75rem; height: 2.75rem; border-radius: 50%;
-      color: #f5f6ef; background: #254b35; border: 1px solid #54755a;
-    }
-    .header-icon:hover { background: #356345; }
-    .catalog-shell { max-width: 1160px; margin-inline: auto; }
-    #featured, #catalog, #location, #home { scroll-margin-top: 5rem; }
-    .catalog-title { letter-spacing: -.015em; line-height: .98; }
-    .catalog-section { background: #f3f4f0; }
-    .featured-section { background: #e4ebe1; border-color: #cdd9cb; }
-    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+    /* Card hover lift */
     .product-card {
-      display: flex; flex-direction: column; min-width: 0;
-      padding: .8rem; border: 1px solid #dce2d9; border-radius: 5px;
-      background: #fafbf8; box-shadow: 0 2px 5px rgba(24, 44, 29, .10);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .product-image {
-      position: relative; overflow: hidden; aspect-ratio: 1.2;
-      background: #e6eae3; border-radius: 3px;
-    }
-    .product-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .product-image .image-empty {
-      display: flex; height: 100%; align-items: center; justify-content: center;
-      color: #48624e; font-size: .75rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-    .product-info { flex: 1; padding: .95rem .45rem .65rem; text-align: center; }
-    .product-name { color: #18271f; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.05; }
-    .product-description { color: #37443a; font-size: .91rem; line-height: 1.48; margin: .55rem 0 0; }
-    .product-unit { color: #59675c; font-size: .8rem; margin-top: .6rem; }
-    .product-controls { padding: .4rem .45rem .15rem; display: flex; flex-wrap: wrap; gap: .55rem; }
-    .product-footer {
-      display: flex; align-items: end; justify-content: space-between; gap: .5rem;
-      padding: .6rem .45rem .2rem; border-top: 1px solid #e0e5dc;
-    }
-    .product-price { font-size: 1.4rem; line-height: 1; color: #226333; }
-    .product-action {
-      background: #eef2eb; border: 1px solid #c8d5c4; color: #183c25;
-      border-radius: 3px; padding: .65rem 1.15rem; font-size: .95rem;
-      letter-spacing: .035em; box-shadow: 0 2px 4px rgba(20, 50, 26, .12);
-    }
-    .product-action:hover:not(:disabled) { background: #19482c; color: white; }
-    .product-action:disabled { opacity: .55; cursor: not-allowed; }
-    .category-bar { top: 5rem; background: #f3f4f0; border-bottom: 1px solid #cdd7cb; }
-    .site-footer { background: #123424; border-color: #31513e; color: #d4e0d4; }
-    .site-footer .text-gray-600, .site-footer .text-gray-500 { color: #c3d2c3; }
-    .site-footer .text-gray-900, .site-footer .text-brand-800 { color: #f3f6ef; }
-    .site-header :focus-visible, .site-footer :focus-visible, .product-card :focus-visible { outline: 2px solid #e78b38; outline-offset: 3px; }
-    .category-tab { border-radius: 3px; }
-    .category-tab[aria-pressed="true"] { background: #19482c; color: white; }
-    .category-tab[aria-pressed="false"] { background: #e1e8dd; color: #274330; }
-    @media (max-width: 900px) {
-      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-      .header-nav { gap: .8rem; }
-    }
-    @media (max-width: 1023px) {
-      .desktop-nav { display: none; }
-      .mobile-nav { display: flex; }
-      .mobile-nav a { flex: none; }
-      .category-bar { top: 7.25rem; }
-      #featured, #catalog, #location, #home { scroll-margin-top: 7.25rem; }
-    }
-    @media (max-width: 560px) {
-      .catalog-grid { grid-template-columns: minmax(0, 1fr); }
-      .product-card { padding: .7rem; }
-      .product-name { font-size: 1.4rem; }
+    .product-card:hover:not(.is-oos) {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(20, 83, 45, 0.14);
+      border-color: rgba(21, 128, 61, 0.35);
     }
 
-    /* Warm paper, olive and engraved landscape details */
-    body { background: #f4f2e9; color: #183326; }
-    .site-header { background: #f5f3e9; border-color: #d3d9c3; box-shadow: none; }
-    .site-header .brand-name, .site-header .header-nav a { color: #173d2b; }
-    .site-header .brand-address { color: #4b604c; }
-    .site-header .header-nav a:hover { color: #627b31; }
-    .header-nav a { font-family: 'Plus Jakarta Sans', sans-serif; font-size: .88rem; font-weight: 700; text-transform: none; letter-spacing: 0; }
-    .header-icon { color: #20462f; background: transparent; border-color: #a7b69c; }
-    .header-icon:hover { background: #dce5ca; }
-    .brand-logo { border-radius: 4px; box-shadow: none; }
-    .cart-trigger { border-radius: 4px; background: #244c32; box-shadow: none; }
-    .cart-trigger .cart-count { border-radius: 3px; background: #c54b25; }
-    #top { background: #142a20; padding-bottom: 0; overflow: hidden; }
-    #top::before {
-      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .12;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    .hero-stage::before {
-      content: ''; position: absolute; right: -5%; top: 0; width: 62%; height: 92%;
-      background: url('assets/topographic-lines.svg') center / cover no-repeat;
-      opacity: .12; pointer-events: none;
-      mask-image: linear-gradient(to right, transparent, #000 30%, #000 85%, transparent);
-    }
-    .hero-word--halal { color: #dce7bf; }
-    .hero-word { letter-spacing: -.06em; }
-    @media (min-width: 640px) { .hero-word--halal { top: 8%; } }
-    .hero-word--premium { color: #f5f0dc; }
-    .hero-word--meat { color: #ed7041; }
-    .hero-word { text-shadow: 0 3px 0 #0d1d15, 0 10px 24px #0d1d1570; }
-    .hero-copy p:first-child { color: #c2d697; }
-    .hero-copy p:not(:first-child), .hero-copy a:not(.hero-cta) { color: #e8eadb; }
-    .hero-cta { background: #c44d28; border-radius: 3px; box-shadow: none; }
-    .hero-cta:hover { background: #a63e20; }
-    .terrain-band { position: relative; height: clamp(90px, 11vw, 175px); background: url('assets/terrain-engraving.svg') center bottom / 100% 100% no-repeat; }
-    .featured-section { background: #dce5c3; border-color: #c1cda9; }
-    .catalog-section { background: #f4f2e9; }
-    .catalog-title, #location h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; text-transform: none; letter-spacing: -.045em; line-height: 1.05; color: #183b28; }
-    #location h2 { color: #f5f0dc; }
-    .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-    .product-card { padding: .5rem; border: 1px solid #d2d9c6; border-radius: 5px; background: #faf9f2; box-shadow: 0 2px 3px #173b2612; }
-    .product-image { aspect-ratio: 1.16; background: #e1e9ce; border-radius: 3px; }
-    .product-image img { object-fit: cover; }
-    .featured-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3rem) / 4); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .featured-track::-webkit-scrollbar { display: none; }
-    .featured-track .product-card { scroll-snap-align: start; }
-    .track-control { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border: 1px solid #879b72; border-radius: 3px; color: #21452d; background: transparent; }
-    .track-control:hover { background: #c8d6ad; }
-    .product-info { text-align: left; padding: .8rem .35rem .3rem; }
-    .product-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; letter-spacing: -.025em; text-transform: none; color: #183b28; }
-    .product-description { font-size: .82rem; margin: .25rem 0 0; line-height: 1.4; }
-    .product-unit { margin-top: .25rem; font-size: .76rem; }
-    .product-controls { padding: .35rem; }
-    .product-controls > div, .product-controls button, .product-controls select { border-radius: 3px; }
-    .product-footer { display: flex; flex-direction: column; align-items: stretch; gap: .55rem; border: 0; padding: .35rem; }
-    .product-footer .product-unit { margin: 0; }
-    .product-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; color: #183b28; letter-spacing: -.02em; }
-    .product-action { width: 100%; background: #58752d; border: 1px solid #58752d; color: white; border-radius: 3px; padding: .7rem .8rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .85rem; font-weight: 700; text-transform: none; letter-spacing: 0; box-shadow: none; }
-    .product-action:hover:not(:disabled) { background: #3d5921; }
-    .category-bar { background: #f4f2e9; border-color: #cbd4bb; }
-    .category-tab { border: 1px solid #c5d0b4; border-radius: 4px; min-height: 2.8rem; }
-    .category-tab[aria-pressed='true'] { background: #244c32; color: white; }
-    .category-tab[aria-pressed='false'] { background: #e4ead5; color: #25452e; }
-    .category-thumb { width: 1.9rem; height: 1.9rem; object-fit: contain; border-radius: 2px; background: #d7e1c2; }
-    #catalog input, #catalog .fulfillment-toggle, #catalog .fulfillment-toggle button { border-radius: 4px; }
-    @media (max-width: 1050px) { .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .featured-track { grid-auto-columns: calc((100% - 2rem) / 3); } }
-    @media (max-width: 780px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .featured-track { grid-auto-columns: calc((100% - 1rem) / 2); } }
-    @media (max-width: 440px) {
-      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-      .product-card { padding: .35rem; }
-      .product-name { font-size: .88rem; }
-      .product-info, .product-footer, .product-controls { padding-inline: .2rem; }
-      .site-header .brand-logo { width: 2rem; height: 2rem; }
-      .site-header .brand-link { gap: .4rem; }
-      .site-header .brand-name { font-size: .9rem; }
-      .header-icon { width: 2.25rem; height: 2.25rem; }
-      .cart-trigger { padding-inline: .55rem; gap: .35rem; }
-      .hero-stage { min-height: 530px; }
-      .hero-word--meat { bottom: 39%; }
-    }
-
-    /* Menu cards follow the reference's inset photography and centred typography. */
-    body, .catalog-section { background: #f5f2e8; }
-    .site-header { background-color: #f7f3e8; border-bottom: 2px solid #c9d1b8; }
-    .site-header .header-nav a { position: relative; padding-block: .4rem; }
-    .site-header .header-nav a:hover { color: #a83c23; }
-    .site-header .header-nav a:hover::after, .site-header .header-nav a:focus-visible::after {
-      content: ''; position: absolute; inset: auto 0 0; height: 2px; background: #b74627;
-    }
-    .header-icon { background: #21472f; color: #f8f3e5; border-color: #21472f; }
-    .header-icon:hover { background: #335d3c; }
-    .featured-section { background: #e3e8cf; border-color: #cbd4b8; }
-    #catalog .catalog-title, #featured .catalog-title { color: #193d29; }
-    .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
-    .featured-track { grid-auto-columns: calc((100% - 2.8rem) / 3); gap: 1.4rem; }
-    .product-card {
-      padding: 1.2rem; border: 1px solid #e1dfd4; border-radius: 6px;
-      background: #fffdf7; box-shadow: 0 3px 6px rgba(31, 44, 29, .12);
-    }
-    .product-image { height: clamp(220px, 24vw, 320px); aspect-ratio: auto; flex: none; border-radius: 6px; background: #e3e8d4; }
-    .product-image img { object-fit: cover; object-position: center; }
-    .product-image .image-empty { padding: 1rem; text-align: center; }
-    .product-info { padding: .9rem .3rem .3rem; text-align: center; }
-    .product-name { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.6rem; line-height: 1; font-weight: 700; text-transform: uppercase; letter-spacing: .015em; color: #193d29; }
-    .product-description { font-size: .9rem; margin-top: .4rem; }
-    .product-controls { justify-content: center; padding: .5rem .3rem; }
-    .product-footer { flex-direction: row; align-items: center; justify-content: space-between; border-top: 1px solid #e2e3d5; padding: .75rem .3rem .1rem; }
-    .product-price { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.55rem; color: #21472f; }
-    .product-action {
-      width: 50%; min-height: 2.65rem; padding: .5rem .65rem; background: #fffdf7;
-      color: #21472f; border: 1px solid #b8c5ad; border-bottom: 2px solid #bd4a29;
-      border-radius: 4px; box-shadow: 0 2px 4px #263b2515;
-      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.15rem;
-      text-transform: uppercase; letter-spacing: .04em;
-    }
-    .product-action:hover:not(:disabled) { background: #21472f; color: #fffdf7; }
-    .category-bar { background: #f5f2e8; }
-    .category-tab[aria-pressed='true'] { background: #21472f; }
-    .category-tab[aria-pressed='false'] { background: #e6e9d7; }
-    #catalog input, #catalog .fulfillment-toggle, #catalog .fulfillment-toggle button {
-      border-radius: 4px; box-shadow: none;
-    }
-    .site-footer {
-      background-color: #183b28;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.05' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    .footer-nav a { color: #e0e7d1; text-decoration: underline; text-underline-offset: 4px; }
-    .show-more {
-      display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
-      min-height: 3rem; padding: .65rem 1.65rem; border: 1px solid #9e4025;
-      border-radius: 4px; background: #b74627; color: #fffaf0;
-      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.25rem;
-      font-weight: 700; letter-spacing: .035em; text-transform: uppercase;
-    }
-    .show-more:hover { background: #98371d; }
-    .show-more:focus-visible, .track-control:focus-visible { outline: 2px solid #b74627; outline-offset: 3px; }
-    .catalog-grid .product-card { scroll-margin-top: 9rem; }
-    .developer-tools { border-top: 1px solid #45624c; color: #e5ead7; }
-    .developer-tools summary { cursor: pointer; }
-    @media (max-width: 1050px) {
-      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .featured-track { grid-auto-columns: calc((100% - 1.4rem) / 2); }
-    }
-    @media (max-width: 640px) {
-      .catalog-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-      .featured-track { grid-auto-columns: 85%; gap: .8rem; }
-      .product-card { padding: .8rem; }
-      .product-image { height: auto; aspect-ratio: 1.18; }
-      .product-name { font-size: 1.65rem; }
-    }
-
-    /* Charcoal masthead and green menu bands, with Al Yaseen's ember accents. */
-    .site-header {
-      background-color: #1b211b;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.07' filter='url(%23n)'/%3E%3C/svg%3E");
-      border-color: #344233;
-    }
-    .site-header .brand-name, .site-header .header-nav a { color: #fff8e9; }
-    .site-header .brand-address { color: #c3ccb6; }
-    .site-header .header-nav a { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.2rem; text-transform: uppercase; letter-spacing: .04em; }
-    .site-header .header-nav a:hover { color: #b7d77b; }
-    .site-header .header-nav a:hover::after, .site-header .header-nav a:focus-visible::after { background: #a3c965; }
-    .header-icon { background: #303d2d; border-color: #637452; color: #fff8e9; }
-    .cart-trigger { background: #315d30; }
-    #top { background: #18251b; }
-    .hero-word--meat { color: #e96535; }
-    .featured-section {
-      background-color: #70ac2b; border-color: #5b9223;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.045' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    #featured .catalog-title, #catalog .catalog-title {
-      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      font-weight: 800; text-transform: uppercase; letter-spacing: -.015em; line-height: .95;
-    }
-    #featured .catalog-title { color: #18281a; }
-    #featured .text-accent-orange { color: #253c20; }
-    #featured .track-control { border-color: #426c25; background: #e6edce; }
-    .catalog-section { background: #f7f6f1; }
-    .category-bar { background: #70ac2b; border-color: #598d26; padding-inline: .65rem; border-radius: 4px; }
-    .category-tab[aria-pressed='false'] { background: #eaf1d8; border-color: #c0d3a0; }
-    .category-tab[aria-pressed='true'] { background: #21472f; border-color: #21472f; }
-    .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
-    .featured-track { grid-auto-columns: calc((100% - 2.8rem) / 3); gap: 1.4rem; }
-    .product-card { padding: .75rem; border-radius: 8px; border-color: #e1dfd5; background: #fffefa; box-shadow: 0 2px 5px #26392312; }
-    .product-image { height: auto; aspect-ratio: 1.08; border-radius: 5px; background: #e6ebd9; }
-    .product-info { text-align: left; padding: .85rem .2rem .3rem; }
-    .product-name { font-size: 1.5rem; color: #192e20; }
-    .product-controls { justify-content: flex-start; padding: .35rem .2rem; }
-    .product-footer { padding: .65rem .2rem .1rem; }
-    .product-action { width: auto; min-width: 45%; border: 1px solid #b6c4a8; border-bottom: 2px solid #c14c2b; }
-    .product-action:hover:not(:disabled) { background: #21472f; }
-    .show-more { background: #b74627; }
-    @media (max-width: 900px) {
-      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .featured-track { grid-auto-columns: calc((100% - 1.4rem) / 2); }
-    }
-    @media (max-width: 640px) {
-      .catalog-grid { grid-template-columns: minmax(0, 1fr); }
-      .featured-track { grid-auto-columns: 85%; }
-      .product-card { padding: .75rem; }
-      .product-name { font-size: 1.55rem; }
-    }
-
-    /* =====================================================================
-       FINAL DESIGN SYSTEM — "Butcher paper & mossy stone"
-       Palette tokens: orange + green primaries, red sparingly, warm neutrals.
-       ===================================================================== */
-    :root {
-      --ink-950: #0b1711;
-      --ink-900: #12251a;
-      --forest-900: #17382a;
-      --forest-700: #21472f;
-      --leaf-600: #4e7c33;
-      --lime-500: #70ac2b;
-      --lime-300: #b7d77b;
-      --lime-100: #e6edce;
-      --ember-700: #a53a1c;
-      --ember-600: #c64a25;
-      --ember-500: #e96535;
-      --red-600: #b3261e;
-      --cream-50: #fffdf7;
-      --paper-100: #f7f4e9;
-      --paper-200: #efe9d8;
-      --text-900: #17251d;
-      --text-700: #33463a;
-      --text-600: #4d5f53;
-      --line-300: #d3d5c2;
-
-      /* Reusable texture layers */
-      --grain-fine: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.055' filter='url(%23n)'/%3E%3C/svg%3E");
-      --stone-mottle: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .07' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.1' filter='url(%23m)'/%3E%3C/svg%3E");
-      --paper-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.045' filter='url(%23p)'/%3E%3C/svg%3E");
-    }
-
-    body { background-color: var(--paper-100); color: var(--text-900); }
-
-    /* ---------- Charcoal-green masthead & footer with stone mottle + grain ---------- */
-    .site-header.site-header {
-      background-color: var(--ink-900);
-      background-image: var(--stone-mottle), var(--grain-fine);
-      border-color: #2b3f32;
-      box-shadow: 0 2px 0 rgba(8, 20, 13, .22);
-    }
-    .site-header .brand-logo { border-radius: 6px; background: var(--cream-50); border-color: #d9d4c2; }
-    .site-header .brand-name, .site-header .header-nav a { color: #f6f1df; }
-    .site-header .brand-address { color: #b9c9b6; }
-    .site-header .header-nav a:hover { color: var(--lime-300); }
-    .site-header .header-nav a:hover::after, .site-header .header-nav a:focus-visible::after { background: var(--lime-300); }
-    .site-header .header-icon { background: #22382a; border-color: #4f6a54; color: #f6f1df; }
-    .site-header .header-icon:hover { background: #2f4a37; }
-    .site-header .cart-trigger { background: var(--leaf-600); color: #fffdf4; border-radius: 4px; }
-    .site-header .cart-trigger:hover { background: #426b2b; }
-    .site-header .cart-trigger .cart-count { background: var(--red-600); border-radius: 3px; }
-
-    /* ---------- Hero: charcoal stone wall, tuned kerning, richer depth ---------- */
-    #top {
-      background-color: #10251b;
-      background-image: var(--stone-mottle), var(--grain-fine), url('assets/hero-waves-dark.svg');
-      background-size: auto, auto, cover;
-      background-position: 0 0, 0 0, center top;
-      background-repeat: repeat, repeat, no-repeat;
-    }
-    .hero-stage::before { display: none; }
-    .hero-word {
-      font-kerning: normal;
-      font-feature-settings: "kern" 1;
-      letter-spacing: -.012em;
-      text-shadow:
-        0 4px 7px rgba(4, 16, 10, .55),
-        0 12px 20px rgba(4, 16, 10, .62),
-        0 26px 42px rgba(3, 13, 8, .58),
-        0 48px 78px rgba(2, 11, 7, .45);
-      will-change: translate;
-    }
-    /* Targeted kerning for the pairs that collided in Outfit 900.
-       Only those specific pairs get extra air, so the words keep their tight
-       editorial shape and the surrounding layout barely moves. */
-    .hero-stage { overflow-x: visible; overflow-y: clip; }
-    .hero-kern { display: inline; }
-    .hero-kern--la { margin-right: .035em; }  /* HALAL: L–A */
-    .hero-kern--pr { margin-right: .02em; }   /* PREMIUM: P–R */
-    .hero-kern--re { margin-right: .03em; }   /* PREMIUM: R–E */
-    .hero-kern--ea { margin-right: .042em; }  /* MEAT: E–A */
-    .hero-word--halal { letter-spacing: -.024em; left: -.045em; }
-    .hero-word--premium { letter-spacing: -.047em; right: -.075em; }
-    .hero-word--meat { letter-spacing: -.05em; right: -.015em; }
-    .hero-copy a:not(.hero-cta):hover { color: var(--lime-300); }
-    /* More pronounced scroll parallax: far / mid / near separate clearly */
-    .hero-parallax-far { translate: 0 calc(var(--scroll-y) * -0.05px); }
-    .hero-parallax-mid { translate: 0 calc(var(--scroll-y) * -0.135px); }
-    .hero-parallax-near { translate: 0 calc(var(--scroll-y) * -0.25px); }
-    /* Wavy terrain band drifts gently behind the page for depth without distraction */
-    .terrain-band { translate: 0 calc(var(--scroll-y) * 0.07px); will-change: translate; }
-    .hero-copy p:first-child { color: var(--lime-300); }
-    .hero-copy p:not(:first-child), .hero-copy a:not(.hero-cta) { color: #ecebe1; }
-    .hero-cta {
-      background-color: var(--ember-600);
-      color: #fffaf0;
-      box-shadow: 3px 3px 0 rgba(5, 16, 10, .6);
-    }
-    .hero-cta:hover {
-      background-color: var(--ember-700);
-      transform: translate(1px, 1px);
-      box-shadow: 2px 2px 0 rgba(5, 16, 10, .55);
-    }
-    @media (max-width: 639px) {
-      .hero-word {
-        text-shadow:
-          0 3px 5px rgba(4, 16, 10, .55),
-          0 8px 14px rgba(4, 16, 10, .6),
-          0 18px 30px rgba(3, 13, 8, .55),
-          0 32px 52px rgba(2, 11, 7, .4);
-      }
-      .hero-word--halal { letter-spacing: .02em; left: -.055em; }
-      .hero-word--premium { letter-spacing: 0em; right: -.04em; }
-      .hero-word--meat { letter-spacing: .01em; right: -.035em; }
-      .hero-parallax-far { translate: 0 calc(var(--scroll-y) * -0.03px); }
-      .hero-parallax-mid { translate: 0 calc(var(--scroll-y) * -0.085px); }
-      .hero-parallax-near { translate: 0 calc(var(--scroll-y) * -0.16px); }
-      .terrain-band { translate: 0 calc(var(--scroll-y) * 0.05px); }
-    }
-
-    /* ---------- Featured band: lime, grain, rough brushed lower edge ---------- */
-    #featured.featured-section {
-      position: relative;
-      z-index: 1;
-      background-color: #1d4a35;
-      background-image: var(--stone-mottle), var(--grain-fine);
-      border-top: 0;
-      border-bottom: 0;
-      padding-bottom: 4.4rem;
-    }
-    #featured.featured-section::after {
-      content: '';
-      position: absolute; left: 0; right: 0; bottom: -1px; height: 24px;
-      background: var(--paper-100);
-      -webkit-mask: url('assets/brush-edge.svg') center bottom / 100% 100% no-repeat;
-      mask: url('assets/brush-edge.svg') center bottom / 100% 100% no-repeat;
-      pointer-events: none;
-    }
-    @media (min-width: 640px) { #featured.featured-section { padding-bottom: 5rem; } }
-    #featured .text-accent-orange { color: var(--lime-300); }
-    #featured .catalog-title { color: #fffaf0; }
-    #featured .track-control { border-color: rgba(214, 230, 168, .5); background: rgba(255, 250, 240, .08); color: #fffaf0; box-shadow: 0 2px 0 rgba(5, 16, 10, .35); }
-    #featured .track-control:hover { background: rgba(255, 250, 240, .18); }
-
-    /* ---------- Catalog: warm paper + fine grain ---------- */
-    #catalog.catalog-section {
-      background-color: var(--paper-100);
-      background-image: var(--paper-grain);
-    }
-    #catalog.catalog-section .text-brand-700 { color: var(--ember-600); }
-    #catalog .catalog-title { color: var(--forest-900); }
-    #catalog .catalog-shell p.text-sm { color: var(--text-600); }
-    #catalog .catalog-shell p.text-sm strong { color: var(--forest-900); }
-    #catalog .fulfillment-toggle, #catalog .fulfillment-toggle button { border-radius: 999px; }
-    #catalog .fulfillment-toggle { background: var(--cream-50); border-color: var(--line-300); box-shadow: 0 1px 0 rgba(23, 37, 29, .06); }
-
-    /* ---------- Category strip: long irregular stone silhouette + cartoon offset shadow ---------- */
-    .catalog-section .category-bar {
-      top: 5.0625rem;
-      height: 98px;
-      margin-bottom: 2.4rem;
-      padding: 0 0 4px;
-      display: flex;
-      align-items: center;
-      background-color: var(--paper-100);
-      background-image: var(--paper-grain);
-      border: 0;
-      border-radius: 0;
-      overflow: visible;
-    }
-    .category-rock {
-      position: absolute; inset: 0; z-index: 0;
-      display: block; pointer-events: none;
-    }
-    .category-rock img { display: block; width: 100%; height: 100%; object-fit: fill; }
-    .category-scroll {
-      position: relative; z-index: 1;
-      width: 100%;
-      padding: 0 34px;
-      -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
-      mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
-    }
-    .category-bar .category-tab {
-      border-radius: 7px;
-      border: 1px solid #d6cfb6;
-      min-height: 2.7rem;
-      padding: .5rem .95rem;
-      font-weight: 700;
-      letter-spacing: .005em;
-      transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
-    }
-    .category-bar .category-tab[aria-pressed='false'] {
-      background: #f4efdd;
-      border-color: #d6cfb6;
-      color: #21442f;
-      box-shadow: 0 2px 0 rgba(11, 28, 18, .3);
-    }
-    .category-bar .category-tab[aria-pressed='false']:hover {
-      background: #fffaf0;
-      border-color: #a9bd86;
-    }
-    .category-bar .category-tab[aria-pressed='true'] {
-      background: var(--ember-600);
-      border-color: var(--ember-700);
-      color: #fffaf0;
-      box-shadow: 0 2px 0 rgba(11, 25, 17, .45), inset 0 1px 0 rgba(255, 255, 255, .18);
-    }
-    .category-bar .category-tab:focus-visible { outline: 2px solid #fffaf0; outline-offset: 2px; }
-    .category-bar .category-thumb { border-radius: 5px; background: #e7e2cd; }
-    .catalog-grid .product-card { scroll-margin-top: 12rem; }
-    #featured, #catalog, #location, #home { scroll-margin-top: 5.25rem; }
-    @media (max-width: 1023px) {
-      .catalog-section .category-bar { top: 8.4375rem; }
-      .catalog-grid .product-card { scroll-margin-top: 15.25rem; }
-      #featured, #catalog, #location, #home { scroll-margin-top: 8.75rem; }
-    }
-    @media (max-width: 640px) {
-      .catalog-section .category-bar { height: 90px; padding-bottom: 6px; margin-bottom: 2rem; }
-      .catalog-grid .product-card { scroll-margin-top: 15rem; }
-      .category-scroll {
-        padding: 0 22px;
-        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 16px), transparent 100%);
-        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 16px), transparent 100%);
-      }
-      .category-bar .category-tab { padding: .45rem .75rem; }
-    }
-
-    .show-more { background: var(--ember-600); border-color: var(--ember-700); border-radius: 6px; box-shadow: 0 3px 0 rgba(8, 20, 13, .5); }
-    .show-more:hover { background: var(--ember-700); }
-
-    /* ---------- Footer: charcoal stone bookend + brushed top edge ---------- */
-    .brush-divider {
-      height: 26px;
-      margin-bottom: -1px;
-      background: var(--ink-900);
-      -webkit-mask: url('assets/brush-edge.svg') center bottom / 100% 100% no-repeat;
-      mask: url('assets/brush-edge.svg') center bottom / 100% 100% no-repeat;
-    }
-    .site-footer.site-footer {
-      background-color: var(--ink-900);
-      background-image: var(--stone-mottle), var(--grain-fine);
-      border-top: 0;
-      color: #d3dfd1;
-    }
-    .site-footer .text-gray-600, .site-footer .text-gray-500 { color: #c5d3c5; }
-    .site-footer .text-gray-900, .site-footer .text-brand-800 { color: #f6f1df; }
-    .footer-nav a { color: #ece6d4; }
-    .footer-nav a:hover { color: var(--lime-300); }
-    .developer-tools { border-top-color: #3a5442; color: #dfe7d2; }
-
-    /* ---------- Cart drawer pulled into the same palette ---------- */
-    aside.cart-drawer { background: var(--paper-100); }
-    .cart-drawer > div:first-child { background: var(--paper-200); border-color: var(--line-300); }
-    .cart-drawer h2 { color: var(--forest-900); }
-    .cart-drawer .bg-surface, .cart-drawer .bg-base { background-color: var(--paper-200); }
-    .cart-drawer .text-gray-500 { color: var(--text-600); }
-    .cart-drawer .text-gray-900 { color: var(--forest-900); }
-    .cart-drawer [class*="rounded-2xl"] { border-radius: 10px; }
-    .cart-drawer [class*="rounded-3xl"] { border-radius: 10px; }
-    .cart-drawer [class*="rounded-xl"], .cart-drawer [class*="rounded-lg"], .cart-drawer [class*="rounded-md"] { border-radius: 6px; }
-    .cart-drawer [class*="bg-orange-50"] { background-color: rgba(198, 74, 37, .07); }
-    .cart-drawer [class*="border-orange-200"] { border-color: rgba(198, 74, 37, .24); }
-    .cart-drawer button[type="submit"] {
-      background: var(--ember-600);
-      border-radius: 6px;
-      box-shadow: 0 3px 0 rgba(8, 20, 13, .45);
-      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: .045em;
-      text-transform: uppercase;
-    }
-    .cart-drawer button[type="submit"]:hover:not(:disabled) { background: var(--ember-700); }
-    .cart-drawer button[type="submit"]:disabled { background: #c9c4b4; box-shadow: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto !important; }
-      .terrain-band,
-      .hero-parallax-far,
-      .hero-parallax-mid,
-      .hero-parallax-near { translate: none; }
-      .reveal-item,
-      .reveal-item.is-visible { opacity: 1; transform: none; transition: none; }
+    /* Floating dark slate vignette for Reference 2 contrast */
+    .slate-hero-card {
+      background: radial-gradient(circle at 70% 40%, #1F2937 0%, #111827 55%, #090D16 100%);
     }
   </style>
 </head>
@@ -743,152 +123,272 @@
 <body x-data="butcheryApp()" x-init="init()" class="antialiased selection:bg-brand-700 selection:text-white">
 
   <!-- =====================================================================
+       CENTRAL CONFIG PREVIEW BAR (Prototype Notice)
+       ===================================================================== -->
+  <div class="bg-brand-950 text-white text-xs py-2 px-4 border-b border-brand-800/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-accent-orange/20 text-accent-amber font-semibold border border-accent-orange/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-amber animate-pulse"></span>
+          PROTOTYPE MOCKUP
+        </span>
+        <span class="text-gray-300 hidden sm:inline">Single-file HTML/Tailwind/Alpine.js preview with verified local DoorDash assets &amp; configurable store JSON.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button @click="showConfigModal = true" class="underline decoration-brand-500 underline-offset-4 hover:text-brand-400 font-medium transition">
+          Inspect Store Config JSON
+        </button>
+        <span class="text-gray-600">|</span>
+        <button @click="toggleDemoOutOfStock()" class="hover:text-accent-amber font-medium transition">
+          <span x-text="demoOosEnabled ? 'Show All In Stock' : 'Demo Out-of-Stock States'"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        STICKY NAVIGATION BAR (Reference 1 Clean Minimal + Brand Green/Orange)
        ===================================================================== -->
-  <header class="site-header sticky top-0 z-40 border-b">
+  <header class="sticky top-0 z-40 bg-base/85 backdrop-blur-xl border-b border-gray-300/70 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Logo + Name -->
-      <a href="#top" class="brand-link flex items-center gap-3 group shrink-0">
-        <div class="brand-logo w-12 h-12 rounded-2xl bg-white p-1 shadow-sm border border-gray-200 overflow-hidden group-hover:scale-105 transition-transform">
-          <img src="generated-media/al-yaseen-logo.png" alt="Al Yaseen Butchery logo" class="w-full h-full object-contain" />
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-white p-1 shadow-sm border border-gray-200 overflow-hidden group-hover:scale-105 transition-transform">
+          <img src="generated-media/al-yaseen-logo.png" alt="Al Yaseen Halal Butchery Logo" class="w-full h-full object-contain" />
         </div>
         <div class="leading-tight">
-          <span class="brand-name block font-display font-extrabold text-lg sm:text-xl tracking-tight">
-            Al Yaseen Butchery
+          <span class="block font-display font-extrabold text-lg sm:text-xl tracking-tight text-gray-900">
+            Al Yaseen <span class="text-brand-700">Halal Butchery</span>
           </span>
-          <span class="brand-address block text-[11px] font-medium text-gray-500 tracking-wide uppercase">
+          <span class="block text-[11px] font-medium text-gray-500 tracking-wide uppercase">
             138 Haldon St, Lakemba NSW
           </span>
         </div>
       </a>
 
       <!-- Center Nav Links -->
-      <nav class="header-nav desktop-nav whitespace-nowrap" aria-label="Main navigation">
-        <a href="#top">Home</a>
-        <a href="#featured">Most Ordered</a>
-        <a href="#catalog">All Cuts</a>
-        <a href="#location">Our Location</a>
+      <nav class="hidden md:flex items-center gap-1 bg-white/70 border border-gray-200/80 rounded-full px-2 py-1.5 shadow-sm">
+        <a href="#top" class="px-4 py-1.5 rounded-full text-sm font-semibold text-gray-900 hover:bg-brand-50 hover:text-brand-800 transition">Home</a>
+        <a href="#featured" class="px-4 py-1.5 rounded-full text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-brand-800 transition">Most Ordered</a>
+        <a href="#catalog" class="px-4 py-1.5 rounded-full text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-brand-800 transition">All Cuts</a>
+        <a href="#location" class="px-4 py-1.5 rounded-full text-sm font-medium text-gray-600 hover:bg-brand-50 hover:text-brand-800 transition">Visit &amp; Map</a>
       </nav>
 
-      <!-- Header contact and cart -->
+      <!-- Right Actions: Delivery/Pickup Pill + Cart Button -->
       <div class="flex items-center gap-2.5">
-        <a href="tel:+61280652500" class="header-icon" aria-label="Call Al Yaseen Butchery on (02) 8065 2500" title="Call (02) 8065 2500">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.3a1 1 0 011 .75l1.4 4.5a1 1 0 01-.3 1.05l-2.2 1.8a12 12 0 005.9 5.9l1.8-2.2a1 1 0 011.05-.3l4.5 1.4a1 1 0 01.75 1V19a2 2 0 01-2 2h-1C9.7 21 3 14.3 3 6V5z"/></svg>
-        </a>
+        <div class="hidden sm:flex items-center bg-white border border-gray-200 rounded-full p-1 text-xs font-semibold shadow-sm">
+          <button @click="orderMode = 'pickup'"
+            :class="orderMode === 'pickup' ? 'bg-brand-800 text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+            class="px-3 py-1.5 rounded-full transition">
+            Pickup
+          </button>
+          <button @click="orderMode = 'delivery'"
+            :class="orderMode === 'delivery' ? 'bg-accent-orange text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+            class="px-3 py-1.5 rounded-full transition">
+            Delivery
+          </button>
+        </div>
 
-        <button @click="cartOpen = true" aria-label="Open cart"
-          class="cart-trigger relative inline-flex items-center gap-2.5 text-white px-4 py-2.5 font-semibold text-sm transition">
+        <button @click="cartOpen = true"
+          class="relative inline-flex items-center gap-2.5 bg-brand-900 hover:bg-brand-800 text-white px-4 py-2.5 rounded-full font-semibold text-sm shadow-md hover:shadow-lg transition active:scale-95">
           <svg class="w-4 h-4 text-accent-amber" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
           <span class="hidden sm:inline" x-text="cartTotalFormatted"></span>
-          <span class="cart-count inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold text-white"
+          <span class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-accent-red text-white"
             x-text="cartCount"></span>
         </button>
       </div>
     </div>
-    <nav class="mobile-nav header-nav px-4 pb-3 overflow-x-auto whitespace-nowrap" aria-label="Mobile navigation">
-      <a href="#top">Home</a><a href="#featured">Most Ordered</a><a href="#catalog">All Cuts</a><a href="#location">Our Location</a>
-    </nav>
   </header>
 
   <!-- =====================================================================
-       HERO SECTION (Reference 1 Split Typography + Generated Parallax Cutouts)
+       HERO SECTION (Reference 1 Editorial Grey + Reference 2 High-Contrast Food)
+       Zero humans/butchers — pure prime cuts & typography with parallax depth
        ===================================================================== -->
-  <section id="top" class="relative pt-8 pb-12 sm:pt-10 sm:pb-16 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <!-- Split hero headline -->
-      <div class="hero-stage">
-        <h1 class="sr-only">Al Yaseen Butchery: premium halal meat</h1>
-        <span class="hero-word hero-word--halal hero-parallax-mid" aria-hidden="true">HA<span class="hero-kern hero-kern--la">L</span>AL</span>
-        <span class="hero-word hero-word--premium hero-parallax-far" aria-hidden="true"><span class="hero-kern hero-kern--pr">P</span><span class="hero-kern hero-kern--re">R</span>EMIUM</span>
-        <span class="hero-word hero-word--meat hero-parallax-near" aria-hidden="true">M<span class="hero-kern hero-kern--ea">E</span>AT</span>
+  <section id="top" class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 butcher-grid-bg overflow-hidden">
+    <!-- Subtle Ambient Green & Orange Glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-600/10 blur-3xl parallax-reverse"></div>
+    <div class="pointer-events-none absolute top-20 -right-24 w-96 h-96 rounded-full bg-accent-orange/10 blur-3xl parallax-slow"></div>
 
-        <div class="hero-copy">
-          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] text-brand-800 mb-2">Al Yaseen Butchery · Lakemba</p>
-          <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-4">
-            Lamb rack and marinated BBQ cuts, available for pickup at 138 Haldon St or local delivery.
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Top Certification Strip (Reference 1 Inspired) -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-gray-300/80">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-xl bg-white p-1 border border-gray-200 shadow-sm shrink-0 overflow-hidden">
+            <img src="website/assets/halal-badge.jpeg" alt="100% Halal Certified Badge" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold tracking-widest uppercase text-brand-800">100% Halal Certified</span>
+              <span class="inline-block w-2 h-2 rounded-full bg-brand-600"></span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-600 font-medium">Freshly hand-cut daily in Lakemba — Beef, Lamb, Goat, Poultry &amp; Marinated BBQ</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-semibold text-gray-700 bg-white/80 backdrop-blur px-4 py-2 rounded-full border border-gray-200 shadow-sm">
+          <span class="flex items-center gap-1.5 text-brand-800">
+            <svg class="w-4 h-4 text-accent-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            138 Haldon St, Lakemba NSW 2195
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Hero Grid: Oversized Editorial Type + High-Contrast Food Showcase -->
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left 6 Cols: Bold Typography & Action -->
+        <div class="lg:col-span-6 space-y-6 parallax-slow">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-900 text-white text-xs font-bold tracking-wider uppercase shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            Lakemba's Local Halal Butcher
+          </div>
+
+          <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.94] text-gray-900 uppercase">
+            PREMIUM <br />
+            <span class="text-brand-800">HALAL</span>
+            <span class="text-accent-red">MEAT</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-600 max-w-xl leading-relaxed">
+            From tender 1kg curry cuts and Australian lamb cutlets to smoky marinated BBQ skewers and traditional bone-in cuts — prepared fresh for <strong class="text-gray-900">pickup at 138 Haldon St</strong> or <strong class="text-gray-900">local delivery</strong>.
           </p>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a href="#catalog" class="hero-cta inline-flex items-center gap-3 text-white font-display font-bold text-sm sm:text-base px-6 py-3.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-900">
-              <span>Shop the catalogue</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalog"
+              class="inline-flex items-center gap-3 bg-brand-800 hover:bg-brand-900 text-white font-display font-bold text-base px-7 py-4 rounded-full shadow-lg shadow-brand-900/20 hover:shadow-xl transition transform hover:-translate-y-0.5">
+              <span>Shop Fresh Cuts</span>
+              <span class="w-7 h-7 rounded-full bg-accent-orange text-white flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </span>
             </a>
-            <a href="#featured" class="text-sm font-bold text-gray-800 hover:text-brand-800 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-900">Most ordered cuts <span aria-hidden="true">→</span></a>
+
+            <a href="#featured"
+              class="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-900 font-display font-bold text-base px-6 py-4 rounded-full border border-gray-300 shadow-sm transition">
+              <span>Most Ordered</span>
+              <span class="text-accent-orange font-extrabold">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Trust Pills (Reference 2 Inspired) -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
+            <div class="bg-white/85 backdrop-blur rounded-2xl p-3.5 border border-gray-200/80 shadow-sm">
+              <div class="text-xs font-bold text-brand-800 uppercase tracking-wider">100% Halal</div>
+              <div class="text-[11px] text-gray-500 mt-0.5">Certified Sourcing</div>
+            </div>
+            <div class="bg-white/85 backdrop-blur rounded-2xl p-3.5 border border-gray-200/80 shadow-sm">
+              <div class="text-xs font-bold text-accent-orange uppercase tracking-wider">Custom Cuts</div>
+              <div class="text-[11px] text-gray-500 mt-0.5">Whole or Curry Pieces</div>
+            </div>
+            <div class="bg-white/85 backdrop-blur rounded-2xl p-3.5 border border-gray-200/80 shadow-sm">
+              <div class="text-xs font-bold text-accent-red uppercase tracking-wider">Guest Order</div>
+              <div class="text-[11px] text-gray-500 mt-0.5">No Account Needed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: High-Contrast Food Showcase (Reference 2 Dark Slate + Floating Quick Cards) -->
+        <div class="lg:col-span-6 relative">
+          <div class="slate-hero-card rounded-[2rem] p-6 sm:p-8 text-white shadow-2xl border border-gray-800 relative overflow-hidden parallax-medium">
+            <!-- Decorative subtle green badge -->
+            <div class="flex items-center justify-between mb-4 relative z-10">
+              <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-400">
+                <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                Fresh From The Block
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-gray-200 border border-white/10">
+                Lakemba Flagship
+              </span>
+            </div>
+
+            <!-- Main High-Contrast Prime Cut Visual (No Humans) -->
+            <div class="relative rounded-2xl overflow-hidden bg-black/40 border border-white/10 aspect-[16/10] group">
+              <img src="website/assets/images/471d1421-6d0f-4231-9cc3-61f12c494da5.jpg.jpeg"
+                   alt="Prime Halal Beef, Lamb &amp; Butcher Cuts"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-accent-amber">Daily Fresh Cuts</span>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Hand-Trimmed Prime Selection</h2>
+                </div>
+                <a href="#catalog" class="shrink-0 bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-4 py-2.5 rounded-full transition">
+                  Browse 111 Items
+                </a>
+              </div>
+            </div>
+
+            <!-- Reference 1 Inspired Floating Mini Product Cards at Bottom -->
+            <div class="grid grid-cols-2 gap-3 mt-4 relative z-10">
+              <div @click="quickAddByName('Lamb Bbq Chops Marinated')"
+                class="cursor-pointer bg-white text-gray-900 rounded-2xl p-3 flex items-center gap-3 shadow-lg hover:ring-2 hover:ring-accent-orange transition group">
+                <img src="website/assets/images/af67933f-e940-4978-ac74-261293b1e9ba-retina-large.jpg.jpeg"
+                     alt="Lamb Bbq Chops Marinated" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="font-display font-bold text-xs sm:text-sm truncate">Lamb Bbq Chops Marinated</div>
+                  <div class="text-accent-red font-extrabold text-sm">A$29.49 <span class="text-[11px] font-normal text-gray-500">/ 1kg</span></div>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-gray-900 group-hover:bg-brand-700 text-white flex items-center justify-center text-sm font-bold shrink-0 transition">+</span>
+              </div>
+
+              <div @click="quickAddByName('Beef Curry')"
+                class="cursor-pointer bg-white text-gray-900 rounded-2xl p-3 flex items-center gap-3 shadow-lg hover:ring-2 hover:ring-accent-orange transition group">
+                <img src="website/assets/images/f17e32a9-ca1e-4c08-afdf-d63bf0a784c0-b0d68818-33e8-4d0c-aa71-2793075dfddd-retina-large.jpg_1.png"
+                     alt="Beef Curry" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="font-display font-bold text-xs sm:text-sm truncate">Beef Curry</div>
+                  <div class="text-accent-red font-extrabold text-sm">A$18.50 <span class="text-[11px] font-normal text-gray-500">/ 1kg</span></div>
+                </div>
+                <span class="w-7 h-7 rounded-full bg-gray-900 group-hover:bg-brand-700 text-white flex items-center justify-center text-sm font-bold shrink-0 transition">+</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="terrain-band" aria-hidden="true"></div>
   </section>
 
   <!-- =====================================================================
        MOST ORDERED / FEATURED STRIP (Reference 3 Photo Strip + Quick Add)
        ===================================================================== -->
-  <section id="featured" class="featured-section py-12 sm:py-16 border-y">
-    <div class="catalog-shell px-4 sm:px-6 lg:px-8">
+  <section id="featured" class="py-12 bg-white border-y border-gray-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8 reveal-item">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-widest text-accent-orange">Customer Favourites</span>
-          <h2 class="catalog-title text-4xl sm:text-5xl text-gray-900 mt-2">Most Ordered Cuts</h2>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-gray-900 mt-1">Most Ordered Cuts</h2>
         </div>
-        <div class="flex items-center gap-2" aria-label="Browse most ordered cuts">
-          <button type="button" class="track-control" aria-label="Previous cuts" @click="$refs.featuredTrack.scrollBy({left: -$refs.featuredTrack.clientWidth * 0.8, behavior: 'auto'})">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-          </button>
-          <button type="button" class="track-control" aria-label="Next cuts" @click="$refs.featuredTrack.scrollBy({left: $refs.featuredTrack.clientWidth * 0.8, behavior: 'auto'})">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-          </button>
-        </div>
+        <p class="text-sm text-gray-500 max-w-md">
+          Our highest-demand daily cuts from Lakemba — click <strong class="text-gray-800">+ Add</strong> to build your order in seconds.
+        </p>
       </div>
 
-      <div class="featured-track" x-ref="featuredTrack" tabindex="0" role="region" aria-label="Most ordered cuts">
-        <template x-for="product in mostOrderedProducts" :key="product.id">
-          <article class="product-card" :class="!product.inStock ? 'is-oos opacity-60' : ''">
-            <div class="product-image">
-              <template x-if="product.image && showProductImages">
-                <img :src="product.image" :alt="product.name" loading="lazy" />
-              </template>
-              <template x-if="!product.image || !showProductImages">
-                <div class="image-empty" x-text="showProductImages ? 'Fresh counter item' : 'Image preview hidden'"></div>
-              </template>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <template x-for="item in mostOrderedProducts" :key="item.id">
+          <div class="reveal-item bg-surface rounded-2xl border border-gray-200/90 overflow-hidden flex flex-col justify-between product-card group"
+               :class="!item.inStock ? 'opacity-60 grayscale is-oos' : ''">
+            <div class="relative aspect-square bg-white overflow-hidden">
+              <img :src="item.image" :alt="item.name" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-brand-900/90 text-white">
+                Popular
+              </span>
             </div>
-            <div class="product-info">
-              <h3 class="product-name" x-text="product.name"></h3>
-              <p class="product-description" x-text="product.description || product.unitLabel"></p>
-              <p class="product-unit" x-show="product.description" x-text="product.unitLabel"></p>
-              <p class="product-unit" x-show="!product.inStock">Out of stock</p>
-            </div>
-            <div class="product-controls" x-show="product.weightOptions || product.cutOptions">
-              <template x-if="product.weightOptions">
-                <div class="inline-flex rounded-full bg-base p-0.5 border border-gray-200" aria-label="Weight">
-                  <template x-for="opt in product.weightOptions" :key="opt.label">
-                    <button type="button" @click="product.selectedWeightLabel = opt.label; product.selectedMultiplier = opt.multiplier"
-                      :disabled="!product.inStock" :aria-pressed="product.selectedWeightLabel === opt.label"
-                      :class="product.selectedWeightLabel === opt.label ? 'bg-white text-brand-900 shadow-sm font-bold' : 'text-gray-600'"
-                      class="px-2.5 py-1.5 rounded-full text-xs" x-text="opt.label"></button>
-                  </template>
-                </div>
-              </template>
-              <template x-if="product.cutOptions">
-                <select x-model="product.selectedCut" :disabled="!product.inStock" :aria-label="'Cut for ' + product.name"
-                  class="text-xs font-semibold bg-base border border-gray-200 rounded-md px-2 py-2 text-gray-700">
-                  <template x-for="cOpt in product.cutOptions" :key="cOpt">
-                    <option :value="cOpt" x-text="cOpt"></option>
-                  </template>
-                </select>
-              </template>
-            </div>
-            <div class="product-footer">
+            <div class="p-3.5 flex flex-col flex-1 justify-between gap-2">
               <div>
-                <div class="product-unit">Price</div>
-                <div class="product-price" x-text="formatAUD(getItemPrice(product))"></div>
+                <h3 class="font-display font-bold text-sm text-gray-900 leading-snug line-clamp-2" x-text="item.name"></h3>
+                <p class="text-[11px] text-gray-500 mt-0.5" x-text="item.unitLabel"></p>
               </div>
-              <button type="button" class="product-action" :disabled="!product.inStock"
-                @click="addToCart(product)" :aria-label="'Add ' + product.name + ' to cart'"
-                x-text="product.inStock ? 'Add to cart' : 'Unavailable'"></button>
+              <div class="flex items-center justify-between pt-1">
+                <span class="font-display font-extrabold text-sm text-brand-800" x-text="formatAUD(item.price)"></span>
+                <button @click="addToCart(item)" :disabled="!item.inStock"
+                  class="w-8 h-8 rounded-full bg-gray-900 hover:bg-brand-700 disabled:bg-gray-300 text-white flex items-center justify-center font-bold transition shadow-sm">
+                  +
+                </button>
+              </div>
             </div>
-          </article>
+          </div>
         </template>
       </div>
     </div>
@@ -897,60 +397,56 @@
   <!-- =====================================================================
        MAIN INTERACTIVE CATALOG (Tabs, Search, Filters, Weight/Cut Selectors)
        ===================================================================== -->
-  <section id="catalog" class="catalog-section py-16 sm:py-20">
-    <div class="catalog-shell px-4 sm:px-6 lg:px-8">
-      <!-- Header -->
-      <div class="mb-8 reveal-item">
+  <section id="catalog" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Search & Filters -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-item">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-widest text-brand-700">Full Butcher Counter</span>
-          <h2 class="catalog-title text-4xl sm:text-6xl text-gray-900 mt-2">
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-gray-900 mt-1">
             Fresh Cuts &amp; Pantry
           </h2>
           <p class="text-sm text-gray-600 mt-2">
-            Showing <strong class="text-gray-900" x-text="visibleProducts.length"></strong> of <strong class="text-gray-900" x-text="filteredProducts.length"></strong> items
+            Showing <strong class="text-gray-900" x-text="filteredProducts.length"></strong> items
             <span x-show="activeCategory !== 'All'"> in <strong class="text-brand-800" x-text="activeCategory"></strong></span>
           </p>
         </div>
-      </div>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="text-sm font-semibold text-gray-700" id="fulfillment-label">Order method</span>
-          <div role="group" aria-labelledby="fulfillment-label" class="fulfillment-toggle inline-flex items-center bg-white border border-gray-200 p-1 text-xs font-semibold">
-            <button type="button" @click="orderMode = 'pickup'" :aria-pressed="orderMode === 'pickup'"
-              :class="orderMode === 'pickup' ? 'bg-brand-800 text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'"
-              class="px-4 py-2 transition">Pickup</button>
-            <button type="button" @click="orderMode = 'delivery'" :aria-pressed="orderMode === 'delivery'"
-              :class="orderMode === 'delivery' ? 'bg-accent-orange text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'"
-              class="px-4 py-2 transition">Delivery</button>
+        <!-- Search + Quick Filter Pills -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input type="text" x-model="searchQuery" placeholder="Search beef, goat, lamb, ghee..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-full bg-white border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-brand-700 shadow-sm" />
+            <button x-show="searchQuery" @click="searchQuery = ''" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button @click="filterInStockOnly = !filterInStockOnly"
+              :class="filterInStockOnly ? 'bg-brand-800 text-white border-brand-800' : 'bg-white text-gray-700 border-gray-300 hover:border-brand-600'"
+              class="px-3.5 py-2.5 rounded-full text-xs font-semibold border transition shadow-sm whitespace-nowrap">
+              In Stock Only
+            </button>
+            <button @click="filterUnder20 = !filterUnder20"
+              :class="filterUnder20 ? 'bg-accent-orange text-white border-accent-orange' : 'bg-white text-gray-700 border-gray-300 hover:border-accent-orange'"
+              class="px-3.5 py-2.5 rounded-full text-xs font-semibold border transition shadow-sm whitespace-nowrap">
+              Under A$20
+            </button>
           </div>
         </div>
-
-        <!-- Search -->
-        <div class="relative w-full sm:w-72 lg:w-80" id="catalog-search">
-          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-          <input type="text" x-model="searchQuery" placeholder="Search beef, goat, lamb, ghee..." aria-label="Search products"
-            class="w-full pl-10 pr-9 py-2.5 rounded-full bg-white border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700 focus:border-brand-700 shadow-sm" />
-          <button type="button" x-show="searchQuery" @click="searchQuery = ''" aria-label="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold">✕</button>
-        </div>
       </div>
 
-      <!-- Sticky Category Tabs on a stone-textured graphic shadow slab -->
-      <div class="category-bar sticky z-30 mb-8">
-        <picture class="category-rock" aria-hidden="true">
-          <source media="(max-width: 640px)" srcset="assets/category-rock-mobile.svg" />
-          <img src="assets/category-rock-wide.svg" alt="" width="1200" height="104" />
-        </picture>
-        <div class="category-scroll flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <!-- Sticky Category Tabs -->
+      <div class="sticky top-20 z-30 bg-base/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 mb-8 border-b border-gray-300/70">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <template x-for="cat in categories" :key="cat">
             <button @click="activeCategory = cat"
-              :aria-pressed="activeCategory === cat"
-              class="category-tab px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-1.5">
-              <template x-if="showProductImages && categoryImage(cat)">
-                <img class="category-thumb" :src="categoryImage(cat)" alt="" />
-              </template>
+              :class="activeCategory === cat
+                ? 'bg-brand-900 text-white shadow-md ring-2 ring-brand-700/20'
+                : 'bg-white text-gray-700 hover:bg-brand-50 hover:text-brand-800 border border-gray-200'"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all shrink-0 flex items-center gap-1.5">
               <span x-text="cat"></span>
               <span class="text-[11px] opacity-75" x-text="'(' + getCategoryCount(cat) + ')'"></span>
             </button>
@@ -971,59 +467,100 @@
       </div>
 
       <!-- Product Grid -->
-      <div id="catalog-products" class="catalog-grid">
-        <template x-for="product in visibleProducts" :key="product.id">
-          <article class="product-card" :id="'catalog-product-' + product.id" tabindex="-1" :class="!product.inStock ? 'is-oos opacity-60' : ''">
-            <div class="product-image">
-              <template x-if="product.image && showProductImages">
-                <img :src="product.image" :alt="product.name" loading="lazy" />
-              </template>
-              <template x-if="!product.image || !showProductImages">
-                <div class="image-empty" x-text="showProductImages ? 'Fresh counter item' : 'Image preview hidden'"></div>
-              </template>
-            </div>
-            <div class="product-info">
-              <h3 class="product-name" x-text="product.name"></h3>
-              <p class="product-description" x-text="product.description || product.unitLabel"></p>
-              <p class="product-unit" x-show="product.description" x-text="product.unitLabel"></p>
-              <p class="product-unit" x-show="!product.inStock">Out of stock</p>
-            </div>
-            <div class="product-controls" x-show="product.weightOptions || product.cutOptions">
-              <template x-if="product.weightOptions">
-                <div class="inline-flex rounded-full bg-base p-0.5 border border-gray-200" aria-label="Weight">
-                  <template x-for="opt in product.weightOptions" :key="opt.label">
-                    <button type="button" @click="product.selectedWeightLabel = opt.label; product.selectedMultiplier = opt.multiplier"
-                      :disabled="!product.inStock" :aria-pressed="product.selectedWeightLabel === opt.label"
-                      :class="product.selectedWeightLabel === opt.label ? 'bg-white text-brand-900 shadow-sm font-bold' : 'text-gray-600'"
-                      class="px-2.5 py-1.5 rounded-full text-xs" x-text="opt.label"></button>
-                  </template>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <template x-for="product in filteredProducts" :key="product.id">
+          <article class="bg-white rounded-3xl border border-gray-200/90 p-4 flex flex-col justify-between gap-4 product-card relative overflow-hidden"
+                   :class="!product.inStock ? 'is-oos opacity-65 bg-gray-100' : ''">
+
+            <!-- Top Row: Details Left + Image Right (DoorDash + Reference 1 Blend) -->
+            <div class="flex gap-4 items-start">
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-800 text-[10px] font-bold uppercase tracking-wider border border-brand-200/70"
+                        x-text="product.category"></span>
+                  <span x-show="!product.inStock"
+                        class="px-2 py-0.5 rounded-md bg-accent-red/10 text-accent-red text-[10px] font-bold uppercase tracking-wider border border-accent-red/30">
+                    Out of Stock
+                  </span>
                 </div>
-              </template>
-              <template x-if="product.cutOptions">
-                <select x-model="product.selectedCut" :disabled="!product.inStock" :aria-label="'Cut for ' + product.name"
-                  class="text-xs font-semibold bg-base border border-gray-200 rounded-md px-2 py-2 text-gray-700">
-                  <template x-for="cOpt in product.cutOptions" :key="cOpt">
-                    <option :value="cOpt" x-text="cOpt"></option>
-                  </template>
-                </select>
-              </template>
-            </div>
-            <div class="product-footer">
-              <div>
-                <div class="product-unit">Price</div>
-                <div class="product-price" x-text="formatAUD(getItemPrice(product))"></div>
+
+                <h3 class="font-display font-bold text-lg text-gray-900 leading-snug" x-text="product.name"></h3>
+
+                <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2"
+                   x-text="product.description || product.unitLabel"></p>
+
+                <!-- Dynamic Price -->
+                <div class="mt-3 flex items-baseline gap-2">
+                  <span class="font-display font-extrabold text-xl text-brand-800"
+                        x-text="formatAUD(getItemPrice(product))"></span>
+                  <span class="text-xs text-gray-500 font-medium"
+                        x-text="product.weightOptions ? ('for ' + product.selectedWeightLabel) : product.unitLabel"></span>
+                </div>
               </div>
-              <button type="button" class="product-action" :disabled="!product.inStock"
-                @click="addToCart(product)" :aria-label="'Add ' + product.name + ' to cart'"
-                x-text="product.inStock ? 'Add to cart' : 'Unavailable'"></button>
+
+              <!-- Product Thumbnail (Verified Local Photo OR Clean Butcher Placeholder if none in DoorDash) -->
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-surface border border-gray-200/80 shrink-0 relative">
+                <template x-if="product.image">
+                  <img :src="product.image" :alt="product.name" loading="lazy"
+                       class="w-full h-full object-cover" :class="!product.inStock ? 'grayscale' : ''" />
+                </template>
+                <template x-if="!product.image">
+                  <div class="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-brand-50 to-gray-100">
+                    <svg class="w-7 h-7 text-brand-700/60 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                    </svg>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-800/70">Fresh Counter Item</span>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <!-- Interactive Weight / Cut Options + Quick Add Controls -->
+            <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <!-- Weight selector where relevant -->
+                <template x-if="product.weightOptions">
+                  <div class="inline-flex rounded-full bg-base p-0.5 border border-gray-200">
+                    <template x-for="opt in product.weightOptions" :key="opt.label">
+                      <button type="button"
+                        @click="product.selectedWeightLabel = opt.label; product.selectedMultiplier = opt.multiplier"
+                        :disabled="!product.inStock"
+                        :class="product.selectedWeightLabel === opt.label ? 'bg-white text-brand-900 shadow-sm font-bold' : 'text-gray-600 hover:text-gray-900'"
+                        class="px-2.5 py-1 rounded-full text-[11px] transition"
+                        x-text="opt.label"></button>
+                    </template>
+                  </div>
+                </template>
+
+                <!-- Cut / Prep option selector where DoorDash specifies options -->
+                <template x-if="product.cutOptions">
+                  <select x-model="product.selectedCut" :disabled="!product.inStock"
+                    class="text-[11px] font-semibold bg-base border border-gray-200 rounded-full px-2.5 py-1 text-gray-700 focus:outline-none focus:ring-1 focus:ring-brand-700">
+                    <template x-for="cOpt in product.cutOptions" :key="cOpt">
+                      <option :value="cOpt" x-text="cOpt"></option>
+                    </template>
+                  </select>
+                </template>
+              </div>
+
+              <!-- Quick Add / Quantity Stepper -->
+              <div class="ml-auto">
+                <template x-if="!product.inStock">
+                  <button disabled class="px-4 py-2 rounded-full bg-gray-200 text-gray-500 text-xs font-bold cursor-not-allowed">
+                    Unavailable
+                  </button>
+                </template>
+                <template x-if="product.inStock">
+                  <button @click="addToCart(product)"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gray-900 hover:bg-brand-800 text-white text-xs font-bold transition shadow-sm active:scale-95">
+                    <span>Add</span>
+                    <span class="text-accent-amber">+</span>
+                  </button>
+                </template>
+              </div>
             </div>
           </article>
         </template>
-      </div>
-      <div class="flex flex-col items-center gap-3 mt-10" x-show="filteredProducts.length > pageSize" x-cloak>
-        <p class="text-sm text-gray-600" aria-live="polite" x-text="`Showing ${visibleProducts.length} of ${filteredProducts.length} products`"></p>
-        <button type="button" class="show-more" x-show="visibleCount < filteredProducts.length" @click="showMoreProducts()" aria-controls="catalog-products">Show More <span aria-hidden="true">↓</span></button>
-        <button type="button" class="show-more" x-show="visibleCount >= filteredProducts.length && visibleCount > pageSize" @click="showFewerProducts()" aria-controls="catalog-products">Show Less <span aria-hidden="true">↑</span></button>
       </div>
     </div>
   </section>
@@ -1031,66 +568,102 @@
   <!-- =====================================================================
        LOCATION, GOOGLE MAP & CONFIGURABLE STORE INFO
        ===================================================================== -->
-  <section id="location" class="our-location" aria-labelledby="location-heading">
-    <div class="location-wrap">
-      <div class="location-heading">
-        <span class="location-kicker">Lakemba · NSW</span>
-        <h2 id="location-heading">Our Location</h2>
-      </div>
-      <div class="location-layout">
-        <div class="location-details">
-          <h3>Al Yaseen Butchery</h3>
-          <p class="location-intro">Order online for in-store pickup or local suburb delivery, or visit us directly on Haldon Street.</p>
-          <dl class="location-facts">
-            <div><dt>Store address</dt><dd x-text="config.business.address"></dd></div>
-            <div><dt>Phone</dt><dd><a href="tel:+61280652500" x-text="config.business.phone"></a></dd></div>
-            <div><dt>Email <small>Configurable</small></dt><dd x-text="config.business.email"></dd></div>
-            <div><dt>Opening hours <small>Configurable</small></dt><dd x-text="config.business.openingHours"></dd></div>
-            <div><dt>Accepted payments</dt><dd x-text="config.business.acceptedPayments.join(', ')"></dd></div>
-          </dl>
-          <a class="location-directions" href="https://maps.google.com/?q=138+Haldon+St,+Lakemba+NSW+2195,+Australia" target="_blank" rel="noopener">
-            Open in Google Maps <span aria-hidden="true">↗</span>
-          </a>
+  <section id="location" class="py-16 bg-brand-950 text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-brand-700/20 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Info Card -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-white/5 backdrop-blur border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-accent-amber">Visit Our Lakemba Shop</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">Al Yaseen Halal Butchery</h2>
+            <p class="text-gray-300 text-sm mt-2 leading-relaxed">
+              Order online for quick in-store pickup or local suburb delivery, or visit us directly on Haldon Street.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-800/80 flex items-center justify-center shrink-0 text-accent-amber">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">Store Address</div>
+                <div class="text-gray-300" x-text="config.business.address"></div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-800/80 flex items-center justify-center shrink-0 text-accent-amber">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">Phone <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-gray-300 ml-1">Configurable</span></div>
+                <div class="text-gray-300" x-text="config.business.phone"></div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-800/80 flex items-center justify-center shrink-0 text-accent-amber">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">Email <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-gray-300 ml-1">Configurable</span></div>
+                <div class="text-gray-300" x-text="config.business.email"></div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-800/80 flex items-center justify-center shrink-0 text-accent-amber">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white">Opening Hours <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-gray-300 ml-1">Configurable</span></div>
+                <div class="text-gray-300" x-text="config.business.openingHours"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="https://maps.google.com/?q=138+Haldon+St,+Lakemba+NSW+2195,+Australia" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 bg-accent-orange hover:bg-orange-600 text-white font-bold text-sm px-5 py-3 rounded-full transition">
+              <span>Open in Google Maps</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
         </div>
-        <div class="location-map">
-          <iframe title="Al Yaseen Butchery - 138 Haldon St, Lakemba NSW 2195" loading="lazy"
+
+        <!-- Right Interactive Google Map Embed -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[380px] bg-gray-900">
+          <iframe
+            title="Al Yaseen Halal Butchery - 138 Haldon St, Lakemba NSW 2195"
+            class="w-full h-full min-h-[380px] border-0"
+            loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=138+Haldon+St,+Lakemba+NSW+2195,+Australia&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+            src="https://maps.google.com/maps?q=138+Haldon+St,+Lakemba+NSW+2195,+Australia&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Rough brushed transition from paper into the dark footer -->
-  <div class="brush-divider" aria-hidden="true"></div>
-
   <!-- =====================================================================
        FOOTER
        ===================================================================== -->
-  <footer class="site-footer border-t py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-7 sm:grid-cols-2 items-start">
-      <div class="flex items-start gap-4">
-        <img src="generated-media/al-yaseen-logo.png" alt="Al Yaseen Logo" class="w-14 h-14 rounded object-contain bg-white p-1" />
-        <div class="text-sm text-gray-600 leading-relaxed">
-          <strong class="text-gray-900 font-display text-lg">Al Yaseen Butchery</strong><br />
+  <footer class="bg-base border-t border-gray-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="generated-media/al-yaseen-logo.png" alt="Al Yaseen Logo" class="w-10 h-10 rounded-xl object-contain bg-white p-1 border border-gray-200" />
+        <div class="text-xs text-gray-600">
+          <strong class="text-gray-900 font-display text-sm">Al Yaseen Halal Butchery</strong><br />
           138 Haldon St, Lakemba NSW 2195, Australia
-          <br /><a href="tel:+61280652500" class="font-semibold text-brand-800 hover:underline" x-text="config.business.phone"></a>
-          <br />Accepted payments <span x-text="config.business.acceptedPayments.join(', ')"></span>
         </div>
       </div>
-      <nav aria-label="Footer navigation" class="footer-nav flex flex-wrap gap-x-6 gap-y-3 text-sm sm:justify-end">
-        <a href="#top">Home</a><a href="#catalog">All Cuts</a><a href="#location">Our Location</a>
-      </nav>
-    </div>
-    <div x-show="developerMode" x-cloak class="developer-tools max-w-7xl mx-auto mt-6 pt-4 px-4 sm:px-6 lg:px-8">
-      <details>
-        <summary class="text-sm font-semibold">Developer tools</summary>
-        <div class="flex flex-wrap items-center gap-4 mt-3 text-sm">
-          <label class="inline-flex items-center gap-2"><input type="checkbox" x-model="showProductImages" /> Show product images</label>
-          <button @click="showConfigModal = true" class="underline">View Config Schema</button>
-          <button @click="toggleDemoOutOfStock()" class="underline" x-text="demoOosEnabled ? 'Show All In Stock' : 'Demo Out-of-Stock States'"></button>
-        </div>
-      </details>
+      <div class="flex items-center gap-4 text-xs text-gray-500">
+        <span>Interactive Prototype Mockup</span>
+        <span>&bull;</span>
+        <button @click="showConfigModal = true" class="text-brand-800 font-semibold hover:underline">View Config Schema</button>
+      </div>
     </div>
   </footer>
 
@@ -1100,7 +673,7 @@
   <div x-show="cartOpen" x-cloak class="fixed inset-0 z-50 flex justify-end">
     <div @click="cartOpen = false" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"></div>
 
-    <aside class="cart-drawer relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10">
+    <aside class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10">
       <!-- Drawer Header -->
       <div class="px-6 py-5 border-b border-gray-200 flex items-center justify-between bg-surface">
         <div>
@@ -1215,12 +788,11 @@
 
           <!-- Payment Method -->
           <div>
-            <label for="checkout-payment" class="block text-[11px] font-semibold text-gray-600 mb-1">Payment method</label>
-            <select id="checkout-payment" x-model="checkout.paymentMethod" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white">
+            <label class="block text-[11px] font-semibold text-gray-600 mb-1">Payment Method (Configurable)</label>
+            <select x-model="checkout.paymentMethod" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm bg-white">
               <template x-for="pm in config.paymentOptions" :key="pm.id">
                 <option :value="pm.id" x-text="pm.label"></option>
               </template>
-              <option value="online_card" disabled>Online payment unavailable</option>
             </select>
           </div>
 
@@ -1260,7 +832,7 @@
   </div>
 
   <!-- =====================================================================
-       ORDER CONFIRMATION + PAYLOAD PREVIEW MODAL
+       ORDER CONFIRMATION + SUPABASE PAYLOAD PREVIEW MODAL
        ===================================================================== -->
   <div x-show="submittedOrder" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-200 max-h-[90vh] overflow-y-auto">
@@ -1268,7 +840,7 @@
         <div class="w-11 h-11 rounded-full bg-brand-100 text-brand-800 flex items-center justify-center font-bold text-xl">✓</div>
         <div>
           <h3 class="font-display font-extrabold text-xl text-gray-900">Prototype Order Captured</h3>
-          <p class="text-xs text-gray-500">Order payload preview. Backend submission is not connected.</p>
+          <p class="text-xs text-gray-500">Ready for Supabase `orders` table insertion in the full build</p>
         </div>
       </div>
 
@@ -1307,10 +879,9 @@
     // Central Configurable Store Config (Prototype representation of external config file)
     window.AL_YASEEN_CONFIG = {
       business: {
-        name: "Al Yaseen Butchery",
+        name: "Al Yaseen Halal Butchery",
         address: "138 Haldon St, Lakemba NSW 2195, Australia",
-        phone: "(02) 8065 2500",
-        acceptedPayments: ["Credit cards", "Debit cards", "NFC mobile payments"],
+        phone: "[Configurable Phone Number]",
         email: "[Configurable Email Address]",
         openingHours: "[Configurable Opening Hours — e.g. Mon–Sun]"
       },
@@ -1324,10 +895,14 @@
         ]
       },
       paymentOptions: [
-        { id: "pay_in_person", label: "Pay in person by credit, debit or NFC" }
+        { id: "pay_pickup", label: "Pay at Counter (Pickup / Cash or EFTPOS)" },
+        { id: "card_door", label: "Card on Delivery (Mobile EFTPOS)" },
+        { id: "online_card", label: "Online Card Payment (Stripe Ready)" }
       ],
-      onlinePaymentGatewayEnabled: false,
-      backend: { provider: null, enabled: false }
+      supabaseReady: {
+        table: "orders",
+        endpoint: "[Configured in Full Build via .env]"
+      }
     };
 
     const IMG = (file) => file ? `website/assets/images/${file}` : null;
@@ -1478,10 +1053,8 @@
         categories: ["All", "Beef", "Beef Steaks", "Lamb", "Goat", "Chicken", "Marinated & BBQ", "Sausages", "Buffalo & Deer", "Fish", "Grocery"],
         activeCategory: "All",
         searchQuery: "",
-        pageSize: 9,
-        visibleCount: 9,
-        developerMode: new URLSearchParams(window.location.search).get('dev') === '1',
-        showProductImages: true,
+        filterInStockOnly: false,
+        filterUnder20: false,
         demoOosEnabled: false,
         orderMode: "pickup",
         cartOpen: false,
@@ -1496,29 +1069,22 @@
           street: "",
           date: new Date().toISOString().split("T")[0],
           timeSlot: "Afternoon (12:00 PM – 4:00 PM)",
-          paymentMethod: "pay_in_person",
+          paymentMethod: "pay_pickup",
           notes: ""
         },
 
         init() {
-          for (const key of ['activeCategory', 'searchQuery']) {
-            this.$watch(key, () => { this.visibleCount = this.pageSize; });
-          }
-          // Keep scroll-driven depth lightweight and disable it when requested.
-          const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (!reduceMotion) {
-            let ticking = false;
-            const updateParallax = () => {
-              if (ticking) return;
-              ticking = true;
+          // Parallax scroll listener
+          let ticking = false;
+          window.addEventListener("scroll", () => {
+            if (!ticking) {
               window.requestAnimationFrame(() => {
                 document.documentElement.style.setProperty("--scroll-y", window.scrollY);
                 ticking = false;
               });
-            };
-            updateParallax();
-            window.addEventListener("scroll", updateParallax, { passive: true });
-          }
+              ticking = true;
+            }
+          }, { passive: true });
 
           // IntersectionObserver for smooth scroll reveals
           const observer = new IntersectionObserver((entries) => {
@@ -1539,6 +1105,8 @@
           const q = this.searchQuery.trim().toLowerCase();
           return this.products.filter(p => {
             if (this.activeCategory !== "All" && p.category !== this.activeCategory) return false;
+            if (this.filterInStockOnly && !p.inStock) return false;
+            if (this.filterUnder20 && this.getItemPrice(p) >= 20) return false;
             if (q) {
               const hay = `${p.name} ${p.category} ${p.description || ""} ${p.unitLabel}`.toLowerCase();
               if (!hay.includes(q)) return false;
@@ -1547,36 +1115,9 @@
           });
         },
 
-        get visibleProducts() {
-          return this.filteredProducts.slice(0, this.visibleCount);
-        },
-
-        showMoreProducts() {
-          const next = this.filteredProducts[this.visibleCount];
-          this.visibleCount += this.pageSize;
-          if (next) this.$nextTick(() => {
-            const card = document.getElementById('catalog-product-' + next.id);
-            if (card) {
-              card.focus({ preventScroll: true });
-              card.scrollIntoView({ block: 'start' });
-            }
-          });
-        },
-
-        showFewerProducts() {
-          this.visibleCount = this.pageSize;
-          this.$nextTick(() => document.getElementById('catalog-products')?.scrollIntoView({ block: 'start' }));
-        },
-
         getCategoryCount(cat) {
           if (cat === "All") return this.products.length;
           return this.products.filter(p => p.category === cat).length;
-        },
-
-        categoryImage(cat) {
-          if (cat === "All") return null;
-          const matching = this.products.filter(p => p.category === cat && p.image);
-          return (matching.find(p => p.mostOrdered) || matching[0])?.image || null;
         },
 
         getItemPrice(product) {
@@ -1665,6 +1206,8 @@
         resetFilters() {
           this.activeCategory = "All";
           this.searchQuery = "";
+          this.filterInStockOnly = false;
+          this.filterUnder20 = false;
         },
 
         submitOrder() {
